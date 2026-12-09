@@ -1,0 +1,27 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+
+# Raw dataset & extracted lossless binary clips (too large for GitHub; regenerate locally)
+Le2i Fall Detection Dataset/
+data/clean_clips/
+data/clean_clips_manifest.json
+
+# Large model checkpoints (regenerate via finetune_f.py)
+models/*.pt
+models/*.pth
+
+# Local preview videos, sanity check images, and smoke tests
+results/preview_videos/
+results/preview_videos_person/
+results/sanity_check/
+results/smoke_test/
+
+# Archives & logs
+*.tar.gz
+*.zip
+*.log

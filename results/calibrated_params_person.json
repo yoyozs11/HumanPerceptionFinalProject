@@ -1,0 +1,275 @@
+{
+  "calibration_metric": "person",
+  "target_levels": [
+    0.08,
+    0.16,
+    0.24,
+    0.32,
+    0.4
+  ],
+  "num_train_clips": 30,
+  "seed": 42,
+  "lpips_net": "alex",
+  "distortions": {
+    "gaussian_blur": [
+      {
+        "level": 1,
+        "target_lpips": 0.08,
+        "param": 0.72386474609375,
+        "whole_lpips": 0.10145033333333334,
+        "whole_std": 0.006996295916808806,
+        "person_lpips": 0.07799133333333333,
+        "person_std": 0.017492354469564375,
+        "saliency_lpips": 0.109132
+      },
+      {
+        "level": 2,
+        "target_lpips": 0.16,
+        "param": 1.0114089742302892,
+        "whole_lpips": 0.196453,
+        "whole_std": 0.015044451723697566,
+        "person_lpips": 0.16017166666666668,
+        "person_std": 0.027746526879753593,
+        "saliency_lpips": 0.20759799999999998
+      },
+      {
+        "level": 3,
+        "target_lpips": 0.24,
+        "param": 1.327313434651114,
+        "whole_lpips": 0.28532799999999997,
+        "whole_std": 0.022335457819350823,
+        "person_lpips": 0.24233833333333335,
+        "person_std": 0.03556176102532357,
+        "saliency_lpips": 0.3017326666666667
+      },
+      {
+        "level": 4,
+        "target_lpips": 0.32,
+        "param": 1.7328875112355597,
+        "whole_lpips": 0.372143,
+        "whole_std": 0.0264292252566485,
+        "person_lpips": 0.322795,
+        "person_std": 0.04142091136531563,
+        "saliency_lpips": 0.401239
+      },
+      {
+        "level": 5,
+        "target_lpips": 0.4,
+        "param": 2.223602243180826,
+        "whole_lpips": 0.45058833333333326,
+        "whole_std": 0.027121213109954273,
+        "person_lpips": 0.3997366666666667,
+        "person_std": 0.04319791872558471,
+        "saliency_lpips": 0.49340033333333333
+      }
+    ],
+    "motion_blur": [
+      {
+        "level": 1,
+        "target_lpips": 0.08,
+        "param": 2.71337890625,
+        "whole_lpips": 0.10110833333333334,
+        "whole_std": 0.023849266527272674,
+        "person_lpips": 0.08005866666666668,
+        "person_std": 0.021196823304972426,
+        "saliency_lpips": 0.10840133333333335
+      },
+      {
+        "level": 2,
+        "target_lpips": 0.16,
+        "param": 4.845260560512543,
+        "whole_lpips": 0.18382233333333334,
+        "whole_std": 0.030736098069786864,
+        "person_lpips": 0.15998266666666666,
+        "person_std": 0.034190706625566475,
+        "saliency_lpips": 0.19548733333333335
+      },
+      {
+        "level": 3,
+        "target_lpips": 0.24,
+        "param": 7.291209654787963,
+        "whole_lpips": 0.26572,
+        "whole_std": 0.03891615988249612,
+        "person_lpips": 0.23983133333333337,
+        "person_std": 0.04334927432943819,
+        "saliency_lpips": 0.283996
+      },
+      {
+        "level": 4,
+        "target_lpips": 0.32,
+        "param": 11.125611798044996,
+        "whole_lpips": 0.33858466666666664,
+        "whole_std": 0.04295944612719717,
+        "person_lpips": 0.3201096666666667,
+        "person_std": 0.05729647007645604,
+        "saliency_lpips": 0.35994866666666675
+      },
+      {
+        "level": 5,
+        "target_lpips": 0.4,
+        "param": 16.621102755124856,
+        "whole_lpips": 0.4224650000000001,
+        "whole_std": 0.046208455701671446,
+        "person_lpips": 0.3996916666666666,
+        "person_std": 0.0631423426913791,
+        "saliency_lpips": 0.4469330000000001
+      }
+    ],
+    "gaussian_noise": [
+      {
+        "level": 1,
+        "target_lpips": 0.08,
+        "param": 7.83746337890625,
+        "whole_lpips": 0.11775966666666669,
+        "whole_std": 0.02387791357207651,
+        "person_lpips": 0.08013766666666668,
+        "person_std": 0.036453297489923854,
+        "saliency_lpips": 0.05667666666666667
+      },
+      {
+        "level": 2,
+        "target_lpips": 0.16,
+        "param": 11.575301818549633,
+        "whole_lpips": 0.21314166666666667,
+        "whole_std": 0.030766158690281036,
+        "person_lpips": 0.159867,
+        "person_std": 0.05820050665014295,
+        "saliency_lpips": 0.11539133333333335
+      },
+      {
+        "level": 3,
+        "target_lpips": 0.24,
+        "param": 15.162105188565874,
+        "whole_lpips": 0.3055766666666667,
+        "whole_std": 0.032846636797226124,
+        "person_lpips": 0.24012766666666666,
+        "person_std": 0.07442045295406963,
+        "saliency_lpips": 0.17913866666666667
+      },
+      {
+        "level": 4,
+        "target_lpips": 0.32,
+        "param": 18.886205211774776,
+        "whole_lpips": 0.39786,
+        "whole_std": 0.03250930994858754,
+        "person_lpips": 0.31978799999999996,
+        "person_std": 0.08632598772096384,
+        "saliency_lpips": 0.2481636666666667
+      },
+      {
+        "level": 5,
+        "target_lpips": 0.4,
+        "param": 22.996421723551993,
+        "whole_lpips": 0.4947756666666666,
+        "whole_std": 0.03217993729881331,
+        "person_lpips": 0.3998486666666667,
+        "person_std": 0.09407109551586797,
+        "saliency_lpips": 0.3247643333333333
+      }
+    ],
+    "low_light": [
+      {
+        "level": 1,
+        "target_lpips": 0.08,
+        "param": 0.10989013671875,
+        "whole_lpips": 0.08201699999999999,
+        "whole_std": 0.007479492919532269,
+        "person_lpips": 0.08010033333333334,
+        "person_std": 0.01743079965335944,
+        "saliency_lpips": 0.06280733333333334
+      },
+      {
+        "level": 2,
+        "target_lpips": 0.16,
+        "param": 0.1729546496272087,
+        "whole_lpips": 0.15564633333333333,
+        "whole_std": 0.009209511200685713,
+        "person_lpips": 0.15998900000000002,
+        "person_std": 0.03848683128465285,
+        "saliency_lpips": 0.12345933333333334
+      },
+      {
+        "level": 3,
+        "target_lpips": 0.24,
+        "param": 0.2251170908192216,
+        "whole_lpips": 0.23235166666666665,
+        "whole_std": 0.013383624343037857,
+        "person_lpips": 0.23969466666666675,
+        "person_std": 0.05662999144936856,
+        "saliency_lpips": 0.18408933333333335
+      },
+      {
+        "level": 4,
+        "target_lpips": 0.32,
+        "param": 0.27245542516427224,
+        "whole_lpips": 0.31537166666666666,
+        "whole_std": 0.01788952097054462,
+        "person_lpips": 0.3203283333333334,
+        "person_std": 0.07116977252004923,
+        "saliency_lpips": 0.248619
+      },
+      {
+        "level": 5,
+        "target_lpips": 0.4,
+        "param": 0.31668882485812505,
+        "whole_lpips": 0.40368966666666667,
+        "whole_std": 0.021720454642775982,
+        "person_lpips": 0.4002806666666667,
+        "person_std": 0.08013087086898671,
+        "saliency_lpips": 0.31758666666666663
+      }
+    ],
+    "h264": [
+      {
+        "level": 1,
+        "target_lpips": 0.08,
+        "param": 29,
+        "whole_lpips": 0.040844333333333344,
+        "whole_std": 0.010209685820609542,
+        "person_lpips": 0.075919,
+        "person_std": 0.025485397956476964,
+        "saliency_lpips": 0.03446766666666666
+      },
+      {
+        "level": 2,
+        "target_lpips": 0.16,
+        "param": 36,
+        "whole_lpips": 0.09811133333333334,
+        "whole_std": 0.022193699516354234,
+        "person_lpips": 0.15473833333333334,
+        "person_std": 0.04634450561345492,
+        "saliency_lpips": 0.08626033333333336
+      },
+      {
+        "level": 3,
+        "target_lpips": 0.24,
+        "param": 41,
+        "whole_lpips": 0.1735876666666666,
+        "whole_std": 0.02543115578489416,
+        "person_lpips": 0.23367266666666664,
+        "person_std": 0.058778362284848396,
+        "saliency_lpips": 0.156511
+      },
+      {
+        "level": 4,
+        "target_lpips": 0.32,
+        "param": 46,
+        "whole_lpips": 0.2677426666666667,
+        "whole_std": 0.02520190428431065,
+        "person_lpips": 0.3131793333333333,
+        "person_std": 0.06614608322661458,
+        "saliency_lpips": 0.24828999999999996
+      },
+      {
+        "level": 5,
+        "target_lpips": 0.4,
+        "param": 50,
+        "whole_lpips": 0.3777833333333333,
+        "whole_std": 0.038521965105061236,
+        "person_lpips": 0.3929463333333334,
+        "person_std": 0.06474851372725778,
+        "saliency_lpips": 0.35905866666666664
+      }
+    ]
+  }
+}

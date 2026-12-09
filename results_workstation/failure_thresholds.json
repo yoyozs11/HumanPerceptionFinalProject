@@ -1,0 +1,31 @@
+{
+  "clean_recall": 1.0,
+  "failure_recall_cutoff": 0.9,
+  "rule": "first level where recall < 0.90 (or < clean_recall - 0.10 if clean_recall < 0.90)",
+  "distortions": {
+    "gaussian_blur": {
+      "crossed_threshold": false,
+      "min_recall_observed": 1.0
+    },
+    "motion_blur": {
+      "crossed_threshold": false,
+      "min_recall_observed": 0.9047619047619048
+    },
+    "gaussian_noise": {
+      "crossed_threshold": false,
+      "min_recall_observed": 1.0
+    },
+    "low_light": {
+      "crossed_threshold": false,
+      "min_recall_observed": 1.0
+    },
+    "h264": {
+      "crossed_threshold": true,
+      "level": 3,
+      "target_lpips": 0.24,
+      "param": 45.0,
+      "whole_lpips": 0.25946875254036245,
+      "recall_at_threshold": 0.8571428571428571
+    }
+  }
+}

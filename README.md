@@ -1,8 +1,9 @@
 # Failure Thresholds of Fall Detection Models under Different Video Distortion Conditions
 
-100% reproducible, lossless-pipeline implementation evaluating a frozen fine-tuned **`UniFormer-small`** fall detector (`FixedFallDetectorF`) across **5 physical video distortions** calibrated under two perceptual LPIPS benchmarks:
+100% reproducible, lossless-pipeline implementation evaluating a frozen fine-tuned **`UniFormer-small`** fall detector (`FixedFallDetectorF`) across **5 physical video distortions** under three full-testset (`287` clips / `18` videos) evaluations:
 1. **Whole-Frame LPIPS** (`results_workstation/`)
-2. **Person-Region LPIPS** (`results_person_workstation/`)
+2. **Three-Metric LPIPS Comparison** (`results_3metrics_workstation/`, Whole vs. Person vs. Saliency on the Whole-Frame calibrated conditions)
+3. **Person-Region LPIPS Re-calibration** (`results_person_workstation/`)
 
 ---
 
@@ -28,7 +29,8 @@ FinalProject/
 │   ├── calibrated_params.json       # Whole-Frame LPIPS calibrated 5x5 parameters
 │   └── calibrated_params_person.json# Person-Region LPIPS calibrated 5x5 parameters
 ├── results_workstation/             # Full 287-clip Whole-Frame evaluation outputs & plots
-├── results_person_workstation/      # Full 287-clip Person-Region evaluation outputs & plots
+├── results_3metrics_workstation/    # Full 287-clip 3-LPIPS comparison & Spearman/bootstrap tests
+├── results_person_workstation/      # Full 287-clip Person-Region re-calibrated evaluation & plots
 ├── requirements.txt
 └── README.md
 ```
@@ -148,14 +150,17 @@ python evaluate_paper_metrics.py
 python calibrate_lpips.py --metric whole --num-fall 15 --num-nonfall 15
 python calibrate_lpips.py --metric person --num-fall 15 --num-nonfall 15
 
-# 6. Evaluate on full 287 Test clips
+# 6. Evaluate on full 287 Test clips (Whole-Frame, 3-LPIPS comparison, and Person-Region)
 python evaluate_proposal.py --measure whole --output-dir results_workstation
+python evaluate_proposal.py --measure all --output-dir results_3metrics_workstation
 python evaluate_proposal.py --measure person --output-dir results_person_workstation
 ```
 
 ---
 
 ## 5. Summary of Full Test-Set Results (`287` Clips / `18` Videos)
+
+### 5.1 Failure Thresholds (`Recall < 90%`)
 
 | Distortion | Whole-Frame Failure Threshold (`Recall < 90%`) | Person-Region Failure Threshold (`Recall < 90%`) | Key Behavior |
 | :--- | :--- | :--- | :--- |
@@ -164,3 +169,11 @@ python evaluate_proposal.py --measure person --output-dir results_person_worksta
 | **`gaussian_blur`** | No failure (Recall **100%**) | No failure (Recall **100%**) | Precision drops to **67.7%** (`FP=10`) at Person L5 |
 | **`gaussian_noise`** | No failure (Recall **100%**) | No failure (Recall **100%**) | Moderate precision drop (**80.8%–84.0%**) |
 | **`low_light`** | No failure (Recall **100%**) | No failure (Recall **100%**) | Highest robustness (`Prec 91.3%–100%`, `F1 > 95%`) |
+
+### 5.2 Three-Metric Spearman Correlation (`results_3metrics_workstation/`, `N = 25` Conditions)
+
+| LPIPS Measure | Spearman $\rho$ (vs. Recall) | $p$-value | Video-Cluster Bootstrap vs. `whole_lpips` |
+| :--- | :---: | :---: | :--- |
+| **`person_lpips`** | **`-0.5269`** | `6.81e-03` | `+0.0760`, 95% CI `[+0.0196, +0.0941]`, **$p = 0.014$** (and vs. saliency $p = 0.013$) |
+| **`saliency_lpips`** | `-0.4889` | `1.31e-02` | `+0.0380`, 95% CI `[-0.0683, +0.0578]`, $p = 0.482$ |
+| **`whole_lpips`** | `-0.4509` | `2.37e-02` | Baseline |

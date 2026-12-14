@@ -1,0 +1,69 @@
+{
+  "n_conditions": 25,
+  "point_spearman": {
+    "whole_lpips": {
+      "spearman_rho": -0.4508856532874222,
+      "abs_rho": 0.4508856532874222,
+      "p_value": 0.023691398976083303
+    },
+    "person_lpips": {
+      "spearman_rho": -0.5268590600684531,
+      "abs_rho": 0.5268590600684531,
+      "p_value": 0.006811344348015709
+    },
+    "saliency_lpips": {
+      "spearman_rho": -0.4888723566779376,
+      "abs_rho": 0.4888723566779376,
+      "p_value": 0.013143088616996262
+    }
+  },
+  "video_bootstrap_abs_rho_diffs": {
+    "person_lpips_vs_whole_lpips": {
+      "point_abs_diff": 0.07597340678103087,
+      "boot_ci_95": [
+        0.01961161351381846,
+        0.09410388990737611
+      ],
+      "two_sided_p_value": 0.014
+    },
+    "saliency_lpips_vs_whole_lpips": {
+      "point_abs_diff": 0.03798670339051541,
+      "boot_ci_95": [
+        -0.06829281782054177,
+        0.0578058529855669
+      ],
+      "two_sided_p_value": 0.482
+    },
+    "person_lpips_vs_saliency_lpips": {
+      "point_abs_diff": 0.037986703390515464,
+      "boot_ci_95": [
+        0.007129448221970164,
+        0.10223724523334501
+      ],
+      "two_sided_p_value": 0.013
+    }
+  },
+  "condition_bootstrap_abs_rho_diffs": {
+    "person_lpips_vs_whole_lpips": {
+      "boot_ci_95": [
+        -0.0473377104917293,
+        0.21944292148819622
+      ],
+      "two_sided_p_value": 0.26519337016574585
+    },
+    "saliency_lpips_vs_whole_lpips": {
+      "boot_ci_95": [
+        -0.13643546825210812,
+        0.23575221955301384
+      ],
+      "two_sided_p_value": 0.7373179306880965
+    },
+    "person_lpips_vs_saliency_lpips": {
+      "boot_ci_95": [
+        -0.14547168520022774,
+        0.218541442098521
+      ],
+      "two_sided_p_value": 0.633852335509794
+    }
+  }
+}

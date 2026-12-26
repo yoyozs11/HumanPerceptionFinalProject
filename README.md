@@ -21,6 +21,8 @@ FinalProject/
 ├── lpips_metrics.py                 # AlexNet LPIPS (Whole-Frame, Person-Region, Saliency-Weighted)
 ├── calibrate_lpips.py               # Train-only binary/CRF search for LPIPS calibration
 ├── evaluate_proposal.py             # Full evaluation, 2000x video bootstrap CI, thresholds, plots
+├── make_report_figures.py           # Figures 1-3 of the written report
+├── make_distortion_figure.py        # Clean vs. distorted example figures (also used by make_report_figures.py)
 ├── transformer-based-fall-detection/# UniFormer-small backbone definition
 ├── data/
 │   ├── splits.json                  # Video-level Train/Val/Test split (94 / 18 / 18)
@@ -104,7 +106,7 @@ All non-H.264 distortions operate strictly in memory on RGB `uint8` frames with 
 5. **`h264`** (`CRF`, bounds `[0, 51]`): Real FFmpeg `libx264` (`-preset medium -pix_fmt yuv420p`) compressed continuously across each full video (preserving inter-frame P/B prediction without artificial 16-frame GOP resets) before slicing `[start_frame-1 : end_frame]`.
 
 ### 3.5 LPIPS Calibration (`calibrate_lpips.py` & `lpips_metrics.py`)
-- **Backbone & Targets**: AlexNet LPIPS (`lpips.LPIPS(net="alex", spatial=True)`), RGB `[0, 255]` → `[-1, 1]`. Shared target levels **`[0.08, 0.16, 0.24, 0.32, 0.40]`** (bounded by H.264 max at `CRF=51`, which reaches `~0.41–0.44`).
+- **Backbone & Targets**: AlexNet LPIPS (`lpips.LPIPS(net="alex", spatial=True)`), RGB `[0, 255]` → `[-1, 1]`. Shared target levels **`[0.08, 0.16, 0.24, 0.32, 0.40]`** (bounded by H.264 max at `CRF=51`, which reaches only `0.40` whole-frame / `0.41` person-region on the calibration clips).
 - **Calibration Set**: `30` stratified **Train** clips (`15 Fall + 15 Non-fall`, zero Val/Test leakage), tuned via 12-iteration monotonic binary search (continuous distortions) or exact integer CRF search over full-video H.264:
 
 | Distortion | Target Metric | L1 (`0.08`) | L2 (`0.16`) | L3 (`0.24`) | L4 (`0.32`) | L5 (`0.40`) |
@@ -154,6 +156,9 @@ python calibrate_lpips.py --metric person --num-fall 15 --num-nonfall 15
 python evaluate_proposal.py --measure whole --output-dir results_workstation
 python evaluate_proposal.py --measure all --output-dir results_3metrics_workstation
 python evaluate_proposal.py --measure person --output-dir results_person_workstation
+
+# 7. Figures 1-3 of the report (written to report/fig/)
+python make_report_figures.py
 ```
 
 ---

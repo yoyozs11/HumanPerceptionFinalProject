@@ -25,3 +25,16 @@ results/smoke_test/
 *.tar.gz
 *.zip
 *.log
+
+# macOS metadata
+.DS_Store
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.brf
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
